@@ -1,155 +1,84 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getAllCaseStudies } from "@/lib/mdx";
-import { ProjectFilter } from "@/components/ui/project-filter";
+import { CaseStudyCard } from "@/components/ui/case-study-card";
+import { BusinessImpact } from "@/components/ui/business-impact";
 
-// Headline proof points. Each links to the case study that backs the number,
-// so every figure on the page is one click from its source.
-const metrics = [
-  { value: "~30%", label: "of signups via the MCP I built", href: "/project/mcp-integration" },
-  { value: "20%", label: "of revenue from the US market I opened (2 mo)", href: "/project/stayforlong" },
-  { value: "$0→1", label: "shipped the API MVP in 2 months", href: "/project/api-launch" },
+const outcomes = [
+  { value: "15% / 19%", unit: "pilot / control waste", company: "Hilbert · Customer value", label: "UK pastry waste in pilot versus control stores. An observed comparison from the November review.", href: "/project/hilbert" },
+  { value: "~30%", unit: "of company signups", company: "SE Ranking · Acquisition", label: "Came through the MCP integration I built. Hosted access reduced setup to about 30 seconds.", href: "/project/mcp-integration" },
+  { value: "~$200K", unit: "new incremental MRR", company: "Twilio · Revenue", label: "Revenue I helped generate by building and launching Twilio Live for large-scale streaming.", href: "/project/twilio-video" },
 ];
 
 export default function HomePage() {
-  const projects = getAllCaseStudies().map((study) => ({
-    slug: study.slug,
-    title: study.title,
-    description: study.description,
-    month: study.month,
-    tags: study.tags,
-  }));
+  const selectedSlugs = ["supplier-intelligence", "api-launch", "mcp-integration"];
+  const projects = getAllCaseStudies()
+    .filter((study) => selectedSlugs.includes(study.slug))
+    .sort((a, b) => selectedSlugs.indexOf(a.slug) - selectedSlugs.indexOf(b.slug));
 
   return (
-    <div className="container py-16 md:py-24">
-      {/* Hero */}
-      <section className="mb-16">
-        <div className="mb-8 flex flex-col gap-6 sm:flex-row sm:items-start">
-          <Image
-            src="/guifre.jpeg"
-            alt="Guifré Ballester"
-            width={96}
-            height={96}
-            priority
-            className="h-20 w-20 shrink-0 rounded-full object-cover ring-1 ring-(--color-border) sm:h-24 sm:w-24 [html[data-theme=light]_&]:ring-(--color-border-light)"
-          />
-          <div>
-            <p className="mb-2 font-mono text-sm text-(--color-muted)">
-              Guifré Ballester · Senior Technical Product Manager
-            </p>
-            <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-              I build API &amp; AI-agent products for developers.
-            </h1>
-            <p className="max-w-2xl text-lg leading-relaxed text-(--color-muted)">
-              PM who codes — I shipped SE Ranking&apos;s remote{" "}
-              <Link
-                href="/project/mcp-integration"
-                className="text-(--color-accent) hover:underline"
-              >
-                MCP server
-              </Link>{" "}
-              (now ~30% of signups) and built its Data API business line from
-              zero. I use Claude Code daily for the PM work.
-            </p>
-          </div>
-        </div>
-
-        {/* Key metrics — each links to its source case study */}
-        <div className="mb-8 grid grid-cols-3 gap-4 sm:gap-6">
-          {metrics.map((metric) => (
-            <Link
-              key={metric.label}
-              href={metric.href}
-              className="group rounded-lg border border-(--color-border) p-3 text-center transition-colors hover:border-(--color-accent) [html[data-theme=light]_&]:border-(--color-border-light)"
-            >
-              <div className="text-2xl font-bold text-(--color-accent)">
-                {metric.value}
+    <div className="site-container">
+      <section className="home-hero" aria-labelledby="intro-heading">
+        <div className="hero-intro">
+          <figure className="hero-profile">
+            <Image src="/guifre.jpeg" alt="Guifré Ballester" width={400} height={400} sizes="(min-width: 900px) 280px, 64px" priority />
+            <figcaption>
+              <p>Guifré Ballester</p>
+              <span>Product Lead at Hilbert · Barcelona</span>
+            </figcaption>
+          </figure>
+          <div className="hero-copy">
+            <div className="hero-heading-group">
+              <p className="eyebrow hero-eyebrow">AI &amp; enterprise product leadership</p>
+              <h1 id="intro-heading" className="hero-heading">Build for<br /><span>business value.</span></h1>
+            </div>
+            <div className="hero-details">
+              <p className="hero-description">I lead the product team at Hilbert. My focus is measurable business value: revenue, retention or deeper product use, depending on what the business needs.</p>
+              <div className="hero-actions">
+                <Link href="#selected-work" className="button-primary">Explore my work</Link>
+                <Link href="/resume" className="text-link">My experience</Link>
               </div>
-              <div className="text-xs text-(--color-muted)">{metric.label}</div>
-            </Link>
-          ))}
-        </div>
-
-        {/* Location */}
-        <p className="mb-6 flex items-center gap-2 text-sm text-(--color-muted)">
-          <svg
-            className="h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-            />
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
-            />
-          </svg>
-          Barcelona, Spain
-        </p>
-
-        {/* Now line — what he's currently building, with a live proof link */}
-        <p className="mb-8 rounded-lg border border-(--color-border) bg-(--color-border)/15 px-4 py-3 text-sm leading-relaxed text-(--color-muted) [html[data-theme=light]_&]:border-(--color-border-light) [html[data-theme=light]_&]:bg-(--color-border-light)/40">
-          <span className="font-medium text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">
-            Now:
-          </span>{" "}
-          building API &amp; AI-agent products at SE Ranking — most recently the
-          remote MCP server and the AI Search (AEO) API.{" "}
-          <a
-            href="https://api.seranking.com/mcp"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-(--color-accent) hover:underline"
-          >
-            Try the live MCP →
-          </a>
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-          <Link
-            href="/project"
-            className="inline-flex items-center gap-2 self-start rounded-lg bg-(--color-accent) px-6 py-3 font-medium text-white transition-colors hover:bg-(--color-accent-hover)"
-          >
-            View Projects
-            <svg
-              className="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-              />
-            </svg>
-          </Link>
-          <div className="flex gap-3 sm:gap-4">
-            <Link
-              href="/resume"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-(--color-border) px-6 py-3 font-medium transition-colors hover:border-(--color-accent) hover:text-(--color-accent) sm:flex-none [html[data-theme=light]_&]:border-(--color-border-light)"
-            >
-              Resume
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-(--color-border) px-6 py-3 font-medium transition-colors hover:border-(--color-accent) hover:text-(--color-accent) sm:flex-none [html[data-theme=light]_&]:border-(--color-border-light)"
-            >
-              Contact
-            </Link>
+            </div>
           </div>
+        </div>
+        <BusinessImpact />
+      </section>
+
+      <section className="hilbert-feature" aria-labelledby="hilbert-heading">
+        <div className="hilbert-intro">
+          <p className="eyebrow text-(--color-accent)">How I approach product</p>
+          <h2 id="hilbert-heading" className="section-heading">Choose the outcome.<br />Build around it.</h2>
+          <p>I choose the outcome the business needs, then align the team&apos;s priorities and product decisions around it. At Hilbert, that includes expanding our offering with products such as Supplier Intelligence.</p>
+          <Link href="/project/hilbert" className="text-link">Inside my work at Hilbert</Link>
+          <p className="role-date">Product Lead · Jun 2026 - Present</p>
+        </div>
+        <div className="hilbert-scope">
+          <div><h3>Choose the outcome</h3><p>Agree whether success means more revenue, stronger retention, deeper use or better efficiency. Start with a baseline.</p></div>
+          <div><h3>Make the product bet</h3><p>Connect customer needs, scope, pricing and distribution to that outcome. Give the team a clear reason to invest.</p></div>
+          <div><h3>Follow through with the team</h3><p>Give PMs ownership and coaching. Stay close to customer use, review results and change course when the evidence calls for it.</p></div>
         </div>
       </section>
 
-      {/* Skills filters + project grid (client island, driven by MDX) */}
-      <ProjectFilter projects={projects} />
+      <section id="selected-work" className="selected-section" aria-labelledby="selected-heading">
+        <div className="section-topline"><div><p className="eyebrow text-(--color-muted)">Decisions in practice</p><h2 id="selected-heading" className="section-heading">Selected work</h2></div><Link href="/project" className="text-link">All work</Link></div>
+        <div>{projects.map((study) => <CaseStudyCard key={study.slug} caseStudy={study} />)}</div>
+      </section>
+      <section className="supporting-outcomes" aria-labelledby="supporting-heading">
+        <h2 id="supporting-heading" className="eyebrow mb-6 text-(--color-muted)">More measured outcomes</h2>
+        <div className="proof-strip">
+          {outcomes.map((outcome) => (
+            <Link key={outcome.company} href={outcome.href} className="proof-item group">
+              <p className="eyebrow mb-4 text-(--color-muted)">{outcome.company}</p>
+              <div className="proof-number"><span className="proof-value">{outcome.value}</span><span className="proof-unit">{outcome.unit}</span></div>
+              <p className="proof-description">{outcome.label}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="builder-note">
+        <div><p className="eyebrow text-(--color-muted)">Still hands-on</p><h2 className="section-heading">I keep building.</h2></div>
+        <div><p>I prototype ideas, speak about AI and developer tools, and build party games on the side. It keeps my product judgment grounded in the work.</p><Link href="/about" className="text-link">More about me</Link></div>
+      </section>
     </div>
   );
 }

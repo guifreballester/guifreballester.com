@@ -1,30 +1,29 @@
 ---
-title: "Fortune 500 Architecture Migration"
-description: "Led Eventbrite's monorepo→polyrepo shift: 2→40 teams (90% adoption) with independent, unblocked deployments."
+title: "Independent Deployments for 40 Teams"
+description: "Led Eventbrite's monorepo→polyrepo shift: 0→40 teams (90% adoption) with independent, unblocked deployments."
 role: "Senior Product Manager - Platform Engineering"
 company: "Eventbrite"
 month: "Jun 2024"
-date: "2024-06-15"
-tags: ["platform", "devex", "cloud", "b2b"]
+date: "2026-11-26"
+tags: ["leadership", "platform", "devex", "cloud", "b2b"]
 featured: true
 image: "/logos/eventbrite.png"
 ---
 
 ## TL;DR
 
-I led Eventbrite's architectural shift from monorepo to polyrepo, growing adoption from 2 to 40 teams (90%) and unblocking independent deployments.
+I led Eventbrite's architectural shift from monorepo to polyrepo, growing adoption from 0 to 40 teams (90%) and unblocking independent deployments.
 
 ## Context
 
-Eventbrite's monorepo had become a liability. Teams couldn't move independently—merge conflicts were constant, deployments were coupled, and a bug in one team's code could block everyone.
+Eventbrite's monorepo had become a liability. Teams couldn't move independently; merge conflicts were constant, deployments were coupled, and a bug in one team's code could block everyone.
 
 ## Problem
 
 - The monorepo slowed every team down
 - Constant merge conflicts between teams
-- Coupled deployments—one team's issue blocked all deploys
+- Coupled deployments; one team's issue blocked all deploys
 - No team could own its own deployment cadence
-- Only 2 teams had migrated after months of effort
 
 ## What I Did
 
@@ -41,7 +40,7 @@ Eventbrite's monorepo had become a liability. Teams couldn't move independently�
 ## Key Decisions
 
 ### Governance through templates
-Rather than centralize control, I encoded governance into templates—teams got autonomy within guardrails.
+Rather than centralize control, I encoded governance into templates; teams got autonomy within guardrails.
 
 ### Incremental migration
 No big-bang cutover. I let teams migrate when ready, with support from the platform team.
@@ -52,7 +51,7 @@ I gave each repo a single owning team with full deployment authority.
 ## Results
 
 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 my-8">
-  <MetricCard value="2 → 40" label="Teams Migrated" />
+  <MetricCard value="0 → 40" label="Teams Migrated" />
   <MetricCard value="90%" label="Adoption Rate" />
   <MetricCard value="Independent" label="Deployments Enabled" />
 </div>
@@ -65,5 +64,5 @@ I gave each repo a single owning team with full deployment authority.
 
 1. **Migration needs a coalition**: architectural change needs leadership buy-in and clear communication to affected teams.
 2. **Autonomy with guardrails**: teams want freedom; platform teams need consistency. Templates bridge the gap.
-3. **Don't force it**: let early adopters prove value—success stories drive organic adoption.
+3. **Don't force it**: let early adopters prove value; success stories drive organic adoption.
 4. **Ownership clarity matters**: a clear ownership model ended the "whose bug is this?" debates.

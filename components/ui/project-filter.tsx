@@ -14,6 +14,8 @@ interface ProjectCard {
 
 // Badge → project tag mapping. Clicking a badge filters the grid below.
 const productBadges = [
+  { name: "Product Leadership", tags: ["leadership"] },
+  { name: "Revenue Growth", tags: ["growth"] },
   { name: "0-to-1 Products", tags: ["0-to-1"] },
   { name: "Go-to-Market", tags: ["gtm"] },
   { name: "Customer Validation", tags: ["validation"] },
@@ -49,7 +51,7 @@ export function ProjectFilter({ projects }: { projects: ProjectCard[] }) {
 
   return (
     <>
-      {/* Skills — clickable filters */}
+      {/* Skills as clickable filters */}
       <section className="space-y-6">
         {activeFilter && (
           <button
@@ -62,7 +64,7 @@ export function ProjectFilter({ projects }: { projects: ProjectCard[] }) {
 
         <div>
           <h2 className="mb-3 text-sm font-medium uppercase tracking-wider text-(--color-muted)">
-            Product
+            Product &amp; Leadership
           </h2>
           <div className="flex flex-wrap gap-2">
             {productBadges.map((badge) => (
@@ -78,7 +80,7 @@ export function ProjectFilter({ projects }: { projects: ProjectCard[] }) {
 
         <div>
           <h2 className="mb-3 text-sm font-medium uppercase tracking-wider text-(--color-muted)">
-            Technical
+            Technical Depth
           </h2>
           <div className="flex flex-wrap gap-2">
             {technicalBadges.map((badge) => (
@@ -97,7 +99,7 @@ export function ProjectFilter({ projects }: { projects: ProjectCard[] }) {
       <section className="mt-16 border-t border-(--color-border) pt-16 [html[data-theme=light]_&]:border-(--color-border-light)">
         <div className="mb-8 flex items-center justify-between">
           <h2 className="text-2xl font-bold">
-            Projects
+            Selected Work
             {activeFilter && (
               <span className="ml-2 text-base font-normal text-(--color-muted)">
                 · {activeFilter}
@@ -167,13 +169,13 @@ function ProjectCardLink({ project }: { project: ProjectCard }) {
       href={`/project/${project.slug}`}
       className="group rounded-lg border border-(--color-border) p-6 transition-all hover:border-(--color-accent) hover:shadow-lg hover:shadow-(--color-accent)/5 [html[data-theme=light]_&]:border-(--color-border-light)"
     >
-      <div className="mb-2 flex items-center justify-between gap-3">
+      <div className="mb-3">
         <h3 className="text-lg font-semibold group-hover:text-(--color-accent)">
           {project.title}
         </h3>
-        <span className="shrink-0 font-mono text-xs text-(--color-muted)">
+        <p className="mt-2 font-mono text-sm text-(--color-muted)">
           {project.month}
-        </span>
+        </p>
       </div>
       <p className="mb-4 text-sm leading-relaxed text-(--color-muted)">
         {project.description}

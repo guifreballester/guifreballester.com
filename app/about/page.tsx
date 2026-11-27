@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Engineer turned Senior Technical PM at SE Ranking — I build API and AI-agent products (and personally shipped the remote MCP). Based in Barcelona.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMetadata("About", "Product Lead at Hilbert, leading teams to create measurable business value through revenue, retention and product use. Engineering and data science background.", "/about");
 
 const talks = [
   {
@@ -31,129 +27,104 @@ const talks = [
 
 export default function AboutPage() {
   return (
-    <div className="container py-12 md:py-16">
-      <div className="mx-auto max-w-2xl">
-        <header className="mb-12">
-          <h1 className="mb-4 text-3xl font-bold md:text-4xl">About</h1>
+    <div className="site-container page-shell">
+      <div className="mx-auto max-w-4xl">
+        <header className="mb-14 grid gap-8 border-b border-(--color-border) pb-12 sm:grid-cols-[1fr_200px] sm:items-center">
+          <div><p className="eyebrow mb-5 text-(--color-muted)">A little about me</p><h1 className="page-heading">Building for<br />business value.</h1></div>
+          <Image src="/guifre.jpeg" alt="Guifré Ballester" width={200} height={200} sizes="200px" className="w-[200px] rounded-[3px]" priority />
         </header>
 
-        <div className="mb-8 w-48 overflow-hidden rounded-lg">
-          <Image
-            src="/guifre.jpeg"
-            alt="Guifré Ballester"
-            width={192}
-            height={192}
-            className="aspect-square object-cover"
-            priority
-          />
-        </div>
-
-        <div className="space-y-6 text-lg leading-relaxed text-(--color-muted) [html[data-theme=light]_&]:text-(--color-foreground-light)/80">
+        <div className="article-body">
           <p>
-            I&apos;m a <strong className="text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">Senior Technical Product Manager</strong> at SE Ranking, based in Barcelona.
-            I own the Data API business unit end-to-end — strategy, roadmap, GTM, pricing and P&amp;L — and I build, not just spec:
-            I personally shipped our remote <strong className="text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">MCP server</strong> (now ~30% of signups) and the AI Search (AEO) API, and I use Claude Code daily for the PM work.
+            I&apos;m a <strong className="text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">Product Lead at Hilbert</strong>, based in Barcelona.
+            I lead the product team across AI and data products, working with the CEO
+            and engineering leadership on strategy, priorities, hiring, and
+            customer outcomes.
+          </p>
+          <p>
+            I focus on the additional value product work creates for the business. Depending on what the company needs, that can mean new MRR, stronger net dollar retention, deeper product use or better efficiency. I start with that outcome, then work with the team on the customer problem and product decisions that can move it.
+          </p>
+          <p>
+            At Hilbert, I expand our existing offering with new products. I led Supplier Intelligence from a retailer&apos;s brief to a live product its suppliers use. We reached the first release about six weeks after resetting the scope, on the agreed date.
+          </p>
+          <p>
+            I also helped sign Hilbert&apos;s first customer in Latin America, its first in financial services, three months after the first meeting. I worked alongside commercial and engineering teams to make the enterprise solution concrete. Across the wider offering, I lead product work on forecasting and the data foundation behind AI analysis.
           </p>
 
           <section>
             <h2 className="mb-4 text-xl font-bold text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">
-              Background
+              A track record across growth and scale
             </h2>
             <p>
-              I started my career as a Data Scientist at the university, helping
-              stakeholders understand datapoints and leading consultancy projects
-              with prospects—ultimately closing new deals. This foundation shapes
-              how I approach problems: I can go deep on data and architecture
-              decisions, speak the language of engineering teams, and translate
-              complex technical concepts into business outcomes.
+              At SE Ranking, I owned product strategy, pricing, and go-to-market
+              for the Data API business, helping grow it from $0 to $50K MRR in
+              nine months. I also led the shift from monthly API plans to pay-per-use
+              and discounted annual plans. API NDR rose from 55% in January to 112% in June 2026.
+            </p>
+            <p>
+              At Twilio, I helped build Twilio Live and generate
+              approximately $200K in new incremental MRR. At Stayforlong, I led
+              the US launch; within two months, that market accounted for
+              approximately 20% of company revenue.
             </p>
             <p className="mt-4">
-              I later earned a Master&apos;s in Data Science, which gave me a solid
-              grounding in ML/AI—skills that are increasingly relevant as I work
-              on AI-powered products and LLM integrations.
+              At Eventbrite and Getir, my customers were engineering teams.
+              I worked across dozens of teams to make independent deployments,
+              faster onboarding, and self-service infrastructure practical.
+              The common thread is understanding what holds people back and
+              aligning a team around a measurable result.
             </p>
           </section>
 
           <section>
             <h2 className="mb-4 text-xl font-bold text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">
-              Career Journey
+              How I lead
             </h2>
-            <p>
-              My career has been an intentional progression through different company stages
-              and technical domains. I started by co-founding a startup to understand building
-              from zero. Then I joined structured environments to learn process and scale.
-              At Twilio and Eventbrite, I worked on enterprise-grade platforms serving millions.
-              Each move was designed to deepen my expertise in developer platforms and API products.
-            </p>
-            <p className="mt-4">
-              This path has given me range: I can operate in early-stage ambiguity where the product
-              doesn&apos;t exist yet, and I can navigate Fortune 500 complexity where the challenge is
-              alignment across dozens of teams. Both require different muscles, and I&apos;ve trained both.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="mb-4 text-xl font-bold text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">
-              PM Philosophy
-            </h2>
-            <p>
-              I&apos;m a <strong className="text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">0-to-1 builder</strong>. I thrive in ambiguous environments where
-              the product doesn&apos;t exist yet and the market isn&apos;t fully defined.
-              My approach is grounded in:
-            </p>
-            <ul className="mt-4 ml-4 list-disc space-y-2">
+            <ul className="ml-5 list-disc space-y-3">
               <li>
-                <strong className="text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">Customer validation</strong>: Every feature starts with talking to
-                users. I&apos;ve learned to validate before building.
+                Set a clear outcome and make the trade-offs explicit. A roadmap
+                should explain why a problem deserves the team&apos;s time.
               </li>
               <li>
-                <strong className="text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">Metrics obsession</strong>: If we can&apos;t measure it, we can&apos;t
-                improve it. I define success metrics early and track them
-                religiously.
+                Give PMs ownership and support them through discovery, decisions,
+                and delivery. Coaching and hiring are part of the product work.
               </li>
               <li>
-                <strong className="text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">Technical depth</strong>: I can read code, understand system
-                architecture, and have productive conversations with engineers
-                about trade-offs.
+                Stay close to customers and commercial teams. Discovery, pricing,
+                sales conversations, and adoption all inform the product.
+              </li>
+              <li>
+                Define what a result measures. Revenue, adoption, forecast
+                coverage, and pilot performance answer different questions.
               </li>
             </ul>
           </section>
 
           <section>
             <h2 className="mb-4 text-xl font-bold text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">
-              What Others Say
+              Technical depth
             </h2>
-            <div className="space-y-4">
-              <blockquote className="rounded-lg border-l-2 border-(--color-accent) bg-(--color-border)/20 p-4 [html[data-theme=light]_&]:bg-(--color-border-light)/50">
-                <p className="mb-2 italic">
-                  &quot;Guifré is one of the most technically credible PMs I&apos;ve worked with.
-                  He can dive into architecture discussions and earn engineers&apos; trust while
-                  keeping business goals front and center.&quot;
-                </p>
-                <footer className="text-sm text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">
-                  — Engineering Lead, Eventbrite
-                </footer>
-              </blockquote>
-              <blockquote className="rounded-lg border-l-2 border-(--color-accent) bg-(--color-border)/20 p-4 [html[data-theme=light]_&]:bg-(--color-border-light)/50">
-                <p className="mb-2 italic">
-                  &quot;He has a rare ability to simplify complex problems and rally
-                  cross-functional teams around a clear vision. Our API launch wouldn&apos;t
-                  have happened without his leadership.&quot;
-                </p>
-                <footer className="text-sm text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">
-                  — Head of Product, SE Ranking
-                </footer>
-              </blockquote>
-            </div>
+            <p>
+              I studied electrical engineering and earned a Master&apos;s in Data
+              Science. I also co-founded Skuld, a developer-tooling startup,
+              before moving into product management.
+            </p>
+            <p className="mt-4">
+              I still build and prototype. At SE Ranking, I built the MCP
+              integration that accounted for approximately 30% of company
+              signups. That technical grounding helps me assess feasibility,
+              work through architectural trade-offs with engineers, and test
+              ideas quickly.
+            </p>
           </section>
 
           <section>
-            <h2 className="mb-4 text-xl font-bold text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">
+            <h2 id="speaking-workshops" className="mb-4 text-xl font-bold text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">
               Speaking &amp; Workshops
             </h2>
             <p>
               I speak and run hands-on workshops on building with MCP, AI agents,
-              and live SEO data — turning the products I build into things other
+              and live SEO data, turning the products I build into things other
               developers can build on.
             </p>
             <ul className="mt-4 space-y-3">
@@ -182,14 +153,9 @@ export default function AboutPage() {
               Personal
             </h2>
             <p>
-              Outside of work, I&apos;m an endurance sports enthusiast. I&apos;ve completed
-              an Ironman triathlon in under 11 hours—an experience that taught me
-              a lot about pacing, mental resilience, and the importance of
-              consistent training over heroic efforts.
-            </p>
-            <p className="mt-4">
-              I live in Barcelona with its perfect blend of tech scene, outdoor
-              activities, and Mediterranean lifestyle.
+              Outside of work, I train for endurance events. I&apos;ve completed
+              an Ironman triathlon in under 11 hours. I like the discipline of
+              getting a little better over a long period of time.
             </p>
             <p className="mt-4">
               I also build for fun. Recently I shipped{" "}
@@ -202,7 +168,7 @@ export default function AboutPage() {
                 The Impostor
               </a>
               , a free social-deduction party game you play right in the browser
-              by passing one phone around the table—3 to 20 players, available in
+              by passing one phone around the table: 3 to 20 players, available in
               English, Spanish, French, and Catalan.
             </p>
           </section>

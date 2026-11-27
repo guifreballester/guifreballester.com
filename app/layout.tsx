@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
-import { ThemeProvider } from "@/components/layout/theme-provider";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { BackToTop } from "@/components/ui/back-to-top";
@@ -12,15 +11,17 @@ const inter = Inter({
   display: "swap",
 });
 
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
-const TITLE = "Guifré Ballester — Technical PM building API & AI-agent products";
+const TITLE = "Guifré Ballester | Product Lead, AI & Data Products";
 const DESCRIPTION =
-  "Senior Technical Product Manager who builds API and AI-agent products. I shipped SE Ranking's remote MCP server (now ~30% of signups) and own the Data API business unit end-to-end. Previously Eventbrite, Getir, and Twilio.";
+  "Product Lead at Hilbert, focused on measurable business value through AI and data products. Helped grow SE Ranking's Data API from $0 to $50K MRR in nine months.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://guifreballester.com"),
@@ -31,7 +32,12 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     "Guifré Ballester",
-    "Technical Product Manager",
+    "Product Lead",
+    "Product Leadership",
+    "Product Strategy",
+    "B2B AI Products",
+    "Data Products",
+    "Hilbert",
     "API Product Manager",
     "Model Context Protocol",
     "MCP",
@@ -48,8 +54,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: "/icon.png",
-    apple: "/icon.png",
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon-32.png", sizes: "32x32", type: "image/png" }],
+    apple: "/apple-touch-icon.png",
   },
   openGraph: {
     type: "website",
@@ -62,8 +68,8 @@ export const metadata: Metadata = {
       {
         url: "/og-image.jpg",
         width: 1200,
-        height: 669,
-        alt: "Guifré Ballester — Technical PM building API & AI-agent products",
+        height: 630,
+        alt: "Guifré Ballester, Product Lead in AI and data products",
       },
     ],
   },
@@ -84,8 +90,8 @@ const personJsonLd = {
   "@type": "Person",
   name: "Guifré Ballester",
   url: "https://guifreballester.com",
-  jobTitle: "Senior Technical Product Manager",
-  worksFor: { "@type": "Organization", name: "SE Ranking" },
+  jobTitle: "Product Lead",
+  worksFor: { "@type": "Organization", name: "Hilbert", url: "https://hilberts.ai" },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Barcelona",
@@ -96,13 +102,17 @@ const personJsonLd = {
     name: "Universitat Politècnica de Catalunya",
   },
   knowsAbout: [
+    "Product Strategy",
+    "Product Team Leadership",
+    "B2B AI and Data Products",
+    "Pricing and Go-to-Market",
     "API Product Management",
     "Model Context Protocol (MCP)",
     "AI Search / Answer Engine Optimization",
     "Developer Platforms",
     "Platform Engineering",
   ],
-  sameAs: ["https://theimpostor.app"],
+  sameAs: ["https://www.linkedin.com/in/guifre-ballester/"],
 };
 
 const websiteJsonLd = {
@@ -120,8 +130,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
+      data-theme="light"
+      className={`${inter.variable} ${jetbrainsMono.variable} ${display.variable}`}
     >
       <body className="min-h-screen font-sans antialiased">
         <script
@@ -130,22 +140,20 @@ export default function RootLayout({
             __html: JSON.stringify([personJsonLd, websiteJsonLd]),
           }}
         />
-        <ThemeProvider>
-          <div className="flex min-h-screen flex-col">
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-(--color-accent) focus:px-4 focus:py-2 focus:text-white"
-            >
-              Skip to main content
-            </a>
-            <Header />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <Footer />
-            <BackToTop />
-          </div>
-        </ThemeProvider>
+        <div className="flex min-h-screen flex-col">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-[#3453df] focus:px-4 focus:py-2 focus:text-white"
+          >
+            Skip to main content
+          </a>
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <BackToTop />
+        </div>
       </body>
     </html>
   );

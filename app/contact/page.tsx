@@ -1,145 +1,32 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CopyButton } from "@/components/ui/copy-button";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with Guifré Ballester.",
-  alternates: { canonical: "/contact" },
-};
-
-const contactMethods = [
-  {
-    label: "Email",
-    value: "guifre.ballester@gmail.com",
-    href: "mailto:guifre.ballester@gmail.com",
-    copyable: true,
-    icon: (
-      <svg
-        className="h-6 w-6"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth={1.5}
-        stroke="currentColor"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
-        />
-      </svg>
-    ),
-  },
-  {
-    label: "Location",
-    value: "Barcelona, Spain",
-    icon: (
-      <svg
-        className="h-6 w-6"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth={1.5}
-        stroke="currentColor"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-        />
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
-        />
-      </svg>
-    ),
-  },
-];
+export const metadata: Metadata = pageMetadata("Contact", "Get in touch with Guifré Ballester about product leadership, AI and data products.", "/contact");
 
 export default function ContactPage() {
   return (
-    <div className="container py-12 md:py-16">
-      <div className="mx-auto max-w-2xl">
-        <header className="mb-12">
-          <h1 className="mb-4 text-3xl font-bold md:text-4xl">Contact</h1>
-          <p className="text-lg text-(--color-muted)">
-            I&apos;m always open to a good conversation — whether that&apos;s building
-            something together, freelance work, or just the topics I love.
-          </p>
-          <a
-            href="https://calendly.com/guifre-ballester/interview-availability"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-(--color-accent) px-6 py-3 font-medium text-white transition-colors hover:bg-(--color-accent-hover)"
-          >
-            Book a 20-min call
-            <svg
-              className="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-              />
-            </svg>
-          </a>
+    <div className="site-container page-shell">
+      <div className="grid gap-12 md:grid-cols-[1.15fr_1fr] md:gap-20">
+        <header>
+          <p className="eyebrow mb-5 text-(--color-muted)">Get in touch</p>
+          <h1 className="page-heading">Good work starts with a conversation.</h1>
+          <p className="mt-6 max-w-md text-[17px] leading-[1.75] text-(--color-muted)">Product direction, leading a team, or bringing a new AI or data product to market. I&apos;m always interested in comparing notes.</p>
+          <a href="https://calendly.com/guifre-ballester/interview-availability" target="_blank" rel="noopener noreferrer" className="button-primary mt-8">Book a 20-min call</a>
         </header>
-
-        <div className="space-y-6">
-          {contactMethods.map((method) => (
-            <div
-              key={method.label}
-              className="flex items-start gap-4 rounded-lg border border-(--color-border) p-6 [html[data-theme=light]_&]:border-(--color-border-light)"
-            >
-              <div className="text-(--color-accent)">{method.icon}</div>
-              <div className="flex-1">
-                <h2 className="mb-1 font-semibold">{method.label}</h2>
-                {method.href ? (
-                  <Link
-                    href={method.href}
-                    className="text-(--color-muted) hover:text-(--color-accent)"
-                  >
-                    {method.value}
-                  </Link>
-                ) : (
-                  <p className="text-(--color-muted)">{method.value}</p>
-                )}
-              </div>
-              {method.copyable && (
-                <CopyButton text={method.value} label="Copy email" />
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 rounded-lg border border-(--color-accent)/30 bg-(--color-accent)/5 p-6">
-          <h2 className="mb-3 font-semibold">What I&apos;m open to</h2>
-          <ul className="space-y-2 text-(--color-muted)">
-            <li className="flex items-start gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-(--color-accent)" />
-              <span><strong className="text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">A good conversation:</strong> I&apos;m always up to talk — especially about API &amp; AI-agent products, MCP, developer experience, and turning data into products.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-(--color-accent)" />
-              <span><strong className="text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">Freelance &amp; building:</strong> I also take on freelance work — helping teams build things like MCP servers, API products, and AI-agent integrations.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-(--color-accent)" />
-              <span><strong className="text-(--color-foreground) [html[data-theme=light]_&]:text-(--color-foreground-light)">Where:</strong> Remote-friendly, based in Barcelona (CET).</span>
-            </li>
-          </ul>
-        </div>
-
-        <div className="mt-6 rounded-lg border border-(--color-border) bg-(--color-border)/20 p-6 [html[data-theme=light]_&]:border-(--color-border-light) [html[data-theme=light]_&]:bg-(--color-border-light)/50">
-          <h2 className="mb-2 font-semibold">Prefer email?</h2>
-          <p className="text-(--color-muted)">
-            Feel free to reach out directly. I typically respond within 24-48
-            hours.
-          </p>
+        <div className="md:pt-12">
+          <div className="border-t border-(--color-border) py-7">
+            <h2 className="eyebrow mb-4 text-(--color-muted)">Email</h2>
+            <div className="flex min-w-0 flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between"><a href="mailto:guifre.ballester@gmail.com" className="min-w-0 break-all text-lg hover:text-(--color-accent)">guifre.ballester@gmail.com</a><CopyButton text="guifre.ballester@gmail.com" label="Copy email" /></div>
+          </div>
+          <div className="border-t border-(--color-border) py-7">
+            <h2 className="eyebrow mb-4 text-(--color-muted)">LinkedIn</h2>
+            <a href="https://www.linkedin.com/in/guifre-ballester/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 text-lg hover:text-(--color-accent)">Guifré Ballester</a>
+          </div>
+          <div className="border-t border-(--color-border) py-7">
+            <h2 className="eyebrow mb-4 text-(--color-muted)">Based in</h2>
+            <p className="text-lg">Barcelona, Spain</p><p className="mt-2 text-sm text-(--color-muted)">CET / CEST · Working internationally</p>
+          </div>
         </div>
       </div>
     </div>

@@ -31,7 +31,7 @@ export function BackToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className="fixed bottom-8 right-8 z-50 rounded-full bg-(--color-accent) p-3 text-white shadow-lg transition-all hover:bg-(--color-accent-hover) hover:shadow-xl"
+      className="no-print fixed bottom-5 right-5 z-40 hidden rounded-sm border border-(--color-border) bg-(--color-background) p-3 text-(--color-foreground) transition-colors hover:border-(--color-accent) hover:text-(--color-accent) sm:block"
       aria-label="Back to top"
     >
       <svg

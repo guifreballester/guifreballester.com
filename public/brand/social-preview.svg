@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#141d31"/>
+<g transform="translate(68 56)"><rect width="64" height="64" rx="14" fill="#3453df"/><path d="M46 16H26L14 28v12l12 10h24V31H32v8h10v3H29l-7-6v-5l7-7h17z" fill="#fff"/></g>
+<text x="152" y="84" font-family="Helvetica,Arial,sans-serif" font-size="26" font-weight="600" fill="#f4f6ff">Guifré Ballester</text>
+<text x="152" y="113" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#b8c6e5">Product Lead at Hilbert</text>
+<text x="68" y="259" font-family="Helvetica,Arial,sans-serif" font-size="78" letter-spacing="-4" font-weight="700" fill="#f4f6ff">Build for</text>
+<text x="68" y="351" font-family="Helvetica,Arial,sans-serif" font-size="78" letter-spacing="-4" font-weight="700" fill="#a7b6ff">business value.</text>
+<text x="72" y="419" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#b8c6e5">AI &amp; data products. Revenue, retention and meaningful use.</text>
+<path d="M72 502h1056" stroke="#35415d"/>
+<text x="72" y="550" font-family="Helvetica,Arial,sans-serif" font-size="19" fill="#b8c6e5">Product direction · Enterprise solutions · Commercial impact</text>
+<text x="1128" y="550" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="17" fill="#b8c6e5">guifreballester.com</text>
+<g fill="none" stroke="#6077b7" stroke-width="2"><rect x="916" y="212" width="56" height="56" rx="10"/><path d="M972 240h74v88"/><rect x="1018" y="328" width="56" height="56" rx="10"/></g>
+<rect x="930" y="226" width="28" height="28" rx="5" fill="#3453df"/><rect x="1032" y="342" width="28" height="28" rx="5" fill="#a7b6ff"/>
+</svg>

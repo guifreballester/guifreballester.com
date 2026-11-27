@@ -34,13 +34,13 @@ export function DownloadPDFButton({
     // Header
     doc.setFontSize(24);
     doc.setFont("helvetica", "bold");
-    doc.text("Guifre Ballester", margin, y);
+    doc.text("Guifré Ballester", margin, y);
     y += 8;
 
     doc.setFontSize(12);
     doc.setFont("helvetica", "normal");
     doc.setTextColor(100);
-    doc.text("Senior Technical Product Manager", margin, y);
+    doc.text("Product Lead | AI & Data Products", margin, y);
     y += 6;
     doc.setFontSize(10);
     doc.text("Barcelona, Spain  |  ", margin, y);
@@ -57,7 +57,7 @@ export function DownloadPDFButton({
     doc.setFontSize(10);
     doc.setFont("helvetica", "normal");
     const intro =
-      "Technical Product Manager with 6+ years of experience building API products, developer platforms, and cloud infrastructure. Engineering background (B.Sc. Electrical Engineering, M.Sc. Data Science) with deep expertise in platform engineering, DevOps tooling, and AI/ML applications. Track record of shipping 0-to-1 products at companies including Twilio, Eventbrite, and SE Ranking.";
+      "Product Lead at Hilbert, leading the product team across AI and data products. Helped grow SE Ranking's Data API from $0 to $50K MRR in nine months and contributed to approximately $200K in new incremental MRR at Twilio. Experience in product strategy, team development, pricing, go-to-market, and enterprise customer discovery, supported by an engineering and data science background.";
     const introLines = doc.splitTextToSize(intro, contentWidth);
     doc.text(introLines, margin, y);
     y += introLines.length * 5 + 10;
@@ -75,41 +75,83 @@ export function DownloadPDFButton({
     y += 8;
 
     workExperience.forEach((exp) => {
-      checkPageBreak(25);
-
-      doc.setFontSize(11);
-      doc.setFont("helvetica", "bold");
-      doc.setTextColor(0);
-      doc.text(exp.role, margin, y);
-
-      doc.setFontSize(10);
+      // Keep an experience together when the complete entry fits on a page.
+      const grouped = "positions" in exp;
+      const positions = grouped ? exp.positions : [exp];
+      doc.setFontSize(9);
       doc.setFont("helvetica", "normal");
-      doc.setTextColor(100);
-      const durationWidth = doc.getTextWidth(exp.duration);
-      doc.text(exp.duration, pageWidth - margin - durationWidth, y);
-      y += 5;
+      const entryHeight = positions.reduce((height, position) => {
+        const descriptionHeight = position.description
+          ? doc.splitTextToSize(position.description, contentWidth).length * 4 + 2
+          : 0;
+        const highlightsHeight = (position.highlights ?? []).reduce(
+          (total, highlight) => total + doc.splitTextToSize(highlight, contentWidth - 5).length * 4 + 2,
+          0
+        );
+        return height + 17 + descriptionHeight + highlightsHeight;
+      }, grouped ? 8 : 0);
+      checkPageBreak(entryHeight <= 260 ? entryHeight : 35);
 
-      doc.setFontSize(10);
-      doc.setTextColor(80);
-      doc.text(exp.company, margin, y);
-      y += 6;
-
-      if (exp.projects && exp.projects.length > 0) {
-        doc.setFontSize(9);
-        exp.projects.forEach((project) => {
-          checkPageBreak(6);
-          doc.setTextColor(60);
-          doc.text("• ", margin + 3, y);
-          const bulletWidth = doc.getTextWidth("• ");
-          doc.setTextColor(0, 102, 204);
-          doc.textWithLink(project.title, margin + 3 + bulletWidth, y, {
-            url: `https://guifreballester.com${project.href}`,
-          });
-          y += 4.5;
-        });
+      if (grouped) {
+        doc.setFontSize(11);
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(0);
+        doc.text(exp.company, margin, y);
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(100);
+        doc.text(exp.duration, pageWidth - margin, y, { align: "right" });
+        y += 8;
       }
 
-      y += 4;
+      positions.forEach((position) => {
+        doc.setFontSize(11);
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(0);
+        doc.text(position.role, margin, y);
+
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(100);
+        const durationWidth = doc.getTextWidth(position.duration);
+        doc.text(position.duration, pageWidth - margin - durationWidth, y);
+        y += 5;
+
+        if (!grouped) {
+          doc.setFontSize(10);
+          doc.setTextColor(80);
+          const companyUrl = position.projects?.[0]?.href;
+          if (companyUrl) {
+            doc.setTextColor(0, 102, 204);
+            doc.textWithLink(exp.company, margin, y, {
+              url: `https://guifreballester.com${companyUrl}`,
+            });
+          } else {
+            doc.text(exp.company, margin, y);
+          }
+          y += 6;
+        }
+
+        doc.setFontSize(9);
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(40);
+        if (position.description) {
+          const lines = doc.splitTextToSize(position.description, contentWidth);
+          checkPageBreak(lines.length * 4 + 3);
+          doc.text(lines, margin, y);
+          y += lines.length * 4 + 2;
+        }
+
+        position.highlights?.forEach((highlight) => {
+          const lines = doc.splitTextToSize(highlight, contentWidth - 5);
+          checkPageBreak(lines.length * 4 + 3);
+          doc.text("•", margin, y);
+          doc.text(lines, margin + 5, y);
+          y += lines.length * 4 + 2;
+        });
+
+        y += 4;
+      });
     });
 
     y += 6;
@@ -211,7 +253,7 @@ export function DownloadPDFButton({
   return (
     <button
       onClick={generatePDF}
-      className="inline-flex items-center gap-2 rounded-lg bg-(--color-accent) px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-(--color-accent-hover)"
+      className="button-primary"
     >
       <svg
         className="h-4 w-4"

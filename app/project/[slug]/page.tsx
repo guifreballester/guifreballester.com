@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getCaseStudyBySlug, getAllCaseStudies } from "@/lib/mdx";
 import { mdxComponents } from "@/components/mdx/mdx-components";
-import { calculateReadingTime } from "@/lib/utils";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -28,19 +28,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const metadata = pageMetadata(`${caseStudy.title} | ${caseStudy.company}`, caseStudy.description, `/project/${caseStudy.slug}`);
   return {
-    title: `${caseStudy.title} | ${caseStudy.company}`,
-    description: caseStudy.description,
-    alternates: {
-      canonical: `/project/${caseStudy.slug}`,
-    },
+    ...metadata,
     openGraph: {
-      title: `${caseStudy.title} | ${caseStudy.company}`,
-      description: caseStudy.description,
+      ...metadata.openGraph,
       type: "article",
-      url: `/project/${caseStudy.slug}`,
-      publishedTime: caseStudy.date,
-      images: ["/og-image.jpg"],
+      modifiedTime: caseStudy.date,
     },
   };
 }
@@ -62,7 +56,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       : null;
 
   return (
-    <article className="container py-12 md:py-16">
+    <article className="site-container page-shell">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -71,7 +65,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             "@type": "Article",
             headline: caseStudy.title,
             description: caseStudy.description,
-            datePublished: caseStudy.date,
+            dateModified: caseStudy.date,
             author: {
               "@type": "Person",
               name: "Guifré Ballester",
@@ -99,7 +93,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               {
                 "@type": "ListItem",
                 position: 2,
-                name: "Projects",
+                name: "Work",
                 item: "https://guifreballester.com/project",
               },
               {
@@ -112,76 +106,32 @@ export default async function CaseStudyPage({ params }: PageProps) {
           }),
         }}
       />
-      {/* Back Link */}
-      <Link
-        href="/project"
-        className="mb-8 inline-flex items-center gap-2 text-sm text-(--color-muted) transition-colors hover:text-(--color-accent)"
-      >
-        <svg
-          className="h-4 w-4"
-          fill="none"
-          viewBox="0 0 24 24"
-          strokeWidth={1.5}
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
-          />
-        </svg>
-        Back to Projects
-      </Link>
+      <Link href="/project" className="text-link mb-4 gap-3 text-(--color-muted)"><span aria-hidden="true">←</span> All work</Link>
 
-      {/* Hero */}
-      <header className="mb-12">
-        <div className="mb-6 flex items-start gap-4">
-          {caseStudy.image && (
-            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white p-1.5">
-              <Image
-                src={caseStudy.image}
-                alt={`${caseStudy.company} logo`}
-                width={56}
-                height={56}
-                className="h-full w-full object-contain"
-              />
-            </div>
-          )}
-          <div>
-            <p className="text-lg text-(--color-accent)">
-              {caseStudy.role} • {caseStudy.company}
-            </p>
-            <p className="font-mono text-sm text-(--color-muted)">
-              {caseStudy.month} • {calculateReadingTime(caseStudy.content)} min read
-            </p>
+      <div className="detail-layout case-layout">
+        <header className="case-header">
+          <p className="eyebrow mb-3 text-(--color-accent)">Case study</p>
+          <h1 className="page-heading">{caseStudy.title}</h1>
+          <p className="mt-6 text-lg leading-[1.75] text-(--color-muted)">{caseStudy.description}</p>
+        </header>
+
+        <aside className="case-facts" aria-label="Project details">
+          <div className="case-company">
+            {caseStudy.image && <Image src={caseStudy.image} alt="" width={40} height={40} className="h-10 w-10 rounded-sm bg-white object-contain p-1" />}
+            <p>{caseStudy.company}</p>
           </div>
-        </div>
-        <h1 className="mb-4 text-3xl font-bold md:text-4xl lg:text-5xl">
-          {caseStudy.title}
-        </h1>
-        <p className="text-lg text-(--color-muted)">
-          {caseStudy.description}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {caseStudy.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-(--color-border) px-3 py-1 font-mono text-xs text-(--color-muted) [html[data-theme=light]_&]:border-(--color-border-light)"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      </header>
+          <dl>
+            <div><dt>My role</dt><dd>{caseStudy.role}</dd></div>
+            <div><dt>Project date</dt><dd>{caseStudy.month}</dd></div>
+          </dl>
+        </aside>
 
-      {/* Content */}
-      <div className="max-w-none">
-        <MDXRemote source={caseStudy.content} components={mdxComponents} />
-      </div>
+        <div className="case-content min-w-0">
+          <div className="article-body">
+            <MDXRemote source={caseStudy.content} components={mdxComponents} />
+          </div>
 
-      {/* Navigation */}
-      <nav className="mt-16 border-t border-(--color-border) pt-8 [html[data-theme=light]_&]:border-(--color-border-light)">
-        <div className="flex flex-col gap-4 sm:flex-row sm:justify-between">
+          <nav aria-label="More case studies" className="mt-16 grid gap-8 border-t border-(--color-border) pt-8 sm:grid-cols-2">
           {prevStudy ? (
             <Link
               href={`/project/${prevStudy.slug}`}
@@ -200,7 +150,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           {nextStudy && (
             <Link
               href={`/project/${nextStudy.slug}`}
-              className="group flex flex-col sm:items-end sm:text-right"
+              className="group flex flex-col"
             >
               <span className="mb-1 text-sm text-(--color-muted)">Next →</span>
               <span className="font-medium group-hover:text-(--color-accent)">
@@ -208,8 +158,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </span>
             </Link>
           )}
+          </nav>
         </div>
-      </nav>
+      </div>
     </article>
   );
 }
