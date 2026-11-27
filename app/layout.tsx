@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -154,6 +155,7 @@ export default function RootLayout({
           <Footer />
           <BackToTop />
         </div>
+        <Analytics />
       </body>
     </html>
   );
